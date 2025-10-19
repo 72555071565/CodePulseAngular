@@ -1,0 +1,18 @@
+<div class="login-container">
+  <form #loginForm="ngForm" (ngSubmit)="onSubmit(loginForm)">
+    <h2>Login</h2>
+
+    <label>Username:</label>
+    <input type="text" #username="ngModel" required name="username" placeholder="Enter Username" ngModel>
+    <span class="error" *ngIf="username.invalid && username.touched">Username is required</span>
+
+    <label>Password:</label>
+    <input #password="ngModel" type="password" name="password" required placeholder="Enter Password" ngModel>
+    <span class="error" *ngIf="password.invalid && password.touched">Password is required</span>
+
+  <button type="submit" [disabled]="loginForm.invalid">Login</button>
+
+  <a routerLink="/signUp" >Create User</a>
+  </form>
+</div>
+
